@@ -1,0 +1,31 @@
+# Security Review
+
+Audit against the five vibe-code mistakes. Update this file whenever an endpoint or storage area is added.
+
+Status key: DONE, PARTIAL (guard exists, not yet wired to a route), TODO.
+
+## 1. Secrets in frontend code
+- DONE: `.env` and `.env.*` are gitignored; `.env.example` lists names only.
+- DONE: gitleaks GitHub Action runs on every pull request and push to main.
+- RULE: no `VITE_` variables for keys. Third-party and LLM calls live in `api/` only.
+
+## 2. Data access without rules
+- TODO: per-user auth and storage rules for closet photos, lookbook, and feedback. Default deny. No public buckets; serve images through short-lived signed URLs.
+
+## 3. Unlimited uploads
+- PARTIAL: `validateImageUpload` enforces a 5 MB cap, a JPEG/PNG/WebP allowlist, and a magic-byte check. Wire into the closet upload route when it exists.
+- PARTIAL: `safeFetchUrl` caps pasted-link fetches at 3 MB, 8 s, https only, public IPs only, 3 redirects, rechecked per hop.
+- TODO: per-user closet item count cap and total storage quota.
+
+## 4. Paid features unchecked on the server
+- TODO: plan and quota checks for image generation, enforced in the route handler, never from client flags.
+
+## 5. Uncapped AI and agent endpoints
+- PARTIAL: `rateLimit` and `clampText` exist. In-memory store only works on a single instance.
+- TODO before launch: move the limiter to Redis or KV, add a global daily budget cap, set `max_tokens` on every model call, cache results per input signature.
+
+## Other risks to track
+- Link scraping of Pinterest or Instagram may violate their terms and break often. Prefer the mobile share-target (user shares the image directly) over scraping pages.
+- Closet photos are personal data. Add a delete-my-data path and avoid logging image contents.
+- DNS rebinding: pin the resolved IP in the HTTP agent for `safeFetchUrl` before launch.
+- Add security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`) in the host config.
