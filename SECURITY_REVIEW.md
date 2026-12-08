@@ -16,6 +16,7 @@ Status key: DONE, PARTIAL (guard exists, not yet wired to a route), TODO.
 - PARTIAL: `validateImageUpload` enforces a 5 MB cap, a JPEG/PNG/WebP allowlist, and a magic-byte check. Wire into the closet upload route when it exists.
 - PARTIAL: `safeFetchUrl` caps pasted-link fetches at 3 MB, 8 s, https only, public IPs only, 3 redirects, rechecked per hop.
 - TODO: per-user closet item count cap and total storage quota.
+- DONE: `validateGarment` (src/engine/closet.ts) rejects malformed garment data (unknown subtype, category mismatch, non-hex color, oversized strings) before it reaches the engine. Call it in every route that accepts closet items.
 
 ## 4. Paid features unchecked on the server
 - TODO: plan and quota checks for image generation, enforced in the route handler, never from client flags.
