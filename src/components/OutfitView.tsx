@@ -1,0 +1,50 @@
+import type { Context, ScoredOutfit } from '@/engine'
+import { explain } from '@/engine'
+import { FORMALITY_WORDS } from '@/lib/options'
+import { FlatLay } from './FlatLay'
+
+function Meter({ label, left, right, pos }: { label: string; left: string; right: string; pos: number }) {
+  return (
+    <div className="text-xs text-ink-soft">
+      <div className="mb-1 flex justify-between"><span>{left}</span><span>{right}</span></div>
+      <div role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={1} aria-valuenow={pos} className="relative h-px bg-ink/30">
+        <span className="absolute top-1/2 block size-2.5 -translate-x-1/2 -translate-y-1/2 bg-amber" style={{ left: `${pos * 100}%` }} />
+      </div>
+    </div>
+  )
+}
+
+export function OutfitView({ s, ctx, lead }: { s: ScoredOutfit; ctx: Context; lead?: boolean }) {
+  const { top, bottom, shoes, outerwear } = s.outfit
+  const pieces = [outerwear, top, bottom, shoes].filter((g) => g !== undefined)
+  const fIdx = Math.min(4, Math.max(0, Math.round(s.formality) - 1))
+  const lines = explain(s, 3)
+  return (
+    <article className="border-t border-ink/15 py-10" data-occasion={ctx.occasion}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h3 className={lead ? 'text-3xl tracking-tight' : 'text-2xl tracking-tight'}>
+          {top.name} with {bottom.name.toLowerCase()}
+        </h3>
+        <p className="font-mono text-3xl tabular-nums">{Math.round(s.score)}<span className="ml-1 text-sm text-ink-soft">out of 100</span></p>
+      </div>
+      <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
+        {pieces.map((g) => (
+          <li key={g.id}>
+            <div className="rounded-xl bg-white/60 p-4"><FlatLay garment={g} className="aspect-square w-full" /></div>
+            <p className="mt-2 text-sm text-ink-soft">{g.name}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-8 grid gap-8 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]">
+        <div className="space-y-5">
+          <Meter label="Formality" left="Casual" right="Formal" pos={(s.formality - 1) / 4} />
+          <Meter label="Boldness" left="Safe" right="Bold" pos={s.boldness} />
+          <p className="text-sm text-ink-soft">Reads as {FORMALITY_WORDS[fIdx].toLowerCase()}</p>
+        </div>
+        <div className="space-y-2 text-sm leading-6">
+          {lines.map((l) => (<p key={l}>{l}</p>))}
+        </div>
+      </div>
+    </article>
+  )
+}
