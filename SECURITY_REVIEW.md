@@ -30,3 +30,9 @@ Status key: DONE, PARTIAL (guard exists, not yet wired to a route), TODO.
 - Closet photos are personal data. Add a delete-my-data path and avoid logging image contents.
 - DNS rebinding: pin the resolved IP in the HTTP agent for `safeFetchUrl` before launch.
 - Add security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`) in the host config.
+
+## Frontend hardening (UI foundation PR)
+
+- `vercel.json` sets CSP (self only, inline styles allowed for animation libraries), nosniff, frame deny, referrer policy, permissions policy and HSTS.
+- No keys or secrets in `src/`. No network calls from the UI yet. Third-party fonts are self-hosted via fontsource.
+- Animation libraries (GSAP, Lenis, motion) run client side only and make no requests.

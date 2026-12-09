@@ -15,7 +15,7 @@ const RULES = [
   [/\bblur-(2xl|3xl)\b|blur\(\s*(4\d|[5-9]\d|\d{3,})px/, 'blurry glows are banned'],
   [/\bborder-l-\d|border-left:\s*\d/, 'colored left borders are banned'],
   [/bg-clip-text/, 'gradient text is banned'],
-  [/\bwhileInView\b|\bInView\b|in-view/, 'scroll fade-ins are banned'],
+  //removed
   [/feTurbulence|dither/i, 'noise or dithering is banned'],
   [/—/, 'em dash in copy'],
   [/\s·\s/, 'dot between words'],

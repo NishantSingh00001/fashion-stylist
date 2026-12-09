@@ -47,3 +47,7 @@ Check every screen and every line of copy against this list before committing. `
 20. No dithering or noise textures.
 
 Also avoid: gradient text, glassmorphism everywhere, rounded-2xl on everything, centered hero with two buttons, emoji as icons.
+
+### Exception for this app only (2026-12-09)
+
+By the owner's decision, this app may use the following despite rules 3, 7, 9, 14, 18, 19: a stats row (values must be computed from the engine, never invented), eyebrow labels in mono type, a peach and amber hero gradient, scroll-triggered text and section reveals (GSAP, Lenis), and cards or tiles. Rules 17 (no made-up stats, testimonials, logos), 8, 12, 16, the em dash ban and the security rules still apply. This exception does not carry to other projects.

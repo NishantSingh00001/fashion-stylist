@@ -1,25 +1,24 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/bodoni-moda';
-@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
 
-/* Palette and fonts chosen in Realtime Colors:
-   text 14161a, background eceef1, primary 5e1f2b, secondary c5cad1, accent b8793a
-   Headings: Bodoni Moda. Body: Hanken Grotesk.
-   Backgrounds stay cool grey. Warm cream backgrounds are banned (see CLAUDE.md design rules). */
+/* Cool grey page, peach and amber hero (Realtime Colors palette, adjusted for this build).
+   Fonts: Geist and Geist Mono, free stand-ins for a grotesk plus mono pairing. */
 @theme {
-  --font-display: 'Bodoni Moda Variable', 'Didot', 'Times New Roman', serif;
-  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 
   --color-ink: #14161a;
   --color-ink-soft: #565b63;
   --color-mist: #eceef1;
-  --color-surface: #f6f7f9;
+  --color-surface: #f7f8fa;
   --color-oxblood: #5e1f2b;
-  --color-oxblood-deep: #461620;
   --color-steel: #c5cad1;
   --color-steel-soft: #e2e5e9;
-  --color-brass: #b8793a;
+  --color-amber: #e98a3c;
+  --color-peach: #f7e3b0;
   --color-line: #cfd3d9;
+  --ease-site: cubic-bezier(0.625, 0.05, 0, 1);
 }
 
 @layer base {
@@ -27,13 +26,19 @@
   body {
     margin: 0;
     font-family: var(--font-sans);
+    font-weight: 450;
+    letter-spacing: 0.01em;
     -webkit-font-smoothing: antialiased;
     min-height: 100dvh;
   }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
-  ::selection { background: var(--color-oxblood); color: var(--color-mist); }
-  :focus-visible { outline: 2px solid var(--color-oxblood); outline-offset: 3px; }
+  h1, h2, h3 { font-weight: 450; letter-spacing: -0.035em; text-wrap: balance; }
+  ::selection { background: var(--color-ink); color: var(--color-mist); }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
 }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
