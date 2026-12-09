@@ -72,7 +72,7 @@ export function Stylist({ closet }: { closet: Garment[] }) {
             ) : (
               <AnimatedGroup key={key + (showingSurprise ? surprise!.seed : '')} preset="fade">
                 {results.map((r, i) => (
-                  <OutfitView closet={activeCloset} key={`${r.outfit.top.id}${r.outfit.bottom.id}${r.outfit.shoes.id}${r.outfit.outerwear?.id ?? ''}`} s={r} ctx={context} lead={i === 0} />
+                  <OutfitView closet={activeCloset} build={state.build} heightCm={state.heightCm} key={`${r.outfit.top.id}${r.outfit.bottom.id}${r.outfit.shoes.id}${r.outfit.outerwear?.id ?? ''}`} s={r} ctx={context} lead={i === 0} />
                 ))}
               </AnimatedGroup>
             )}

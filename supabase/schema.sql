@@ -20,3 +20,13 @@ create index if not exists closet_items_user_idx on public.closet_items (user_id
 
 alter table public.closet_items enable row level security;
 revoke all on public.closet_items from anon, authenticated;
+
+-- Photos and product links (added with the closet photo and link import feature).
+alter table public.closet_items add column if not exists photo_path text check (photo_path is null or char_length(photo_path) <= 200);
+alter table public.closet_items add column if not exists source_url text check (source_url is null or (source_url ~ '^https://' and char_length(source_url) <= 500));
+
+-- Private bucket. Storage has row level security on and this bucket gets no policies,
+-- so only the server (service role) can read or write. The browser sees short-lived signed links.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('closet-photos', 'closet-photos', false, 5242880, array['image/jpeg', 'image/png', 'image/webp'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
