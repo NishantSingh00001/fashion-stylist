@@ -36,3 +36,31 @@ Status key: DONE, PARTIAL (guard exists, not yet wired to a route), TODO.
 - `vercel.json` sets CSP (self only, inline styles allowed for animation libraries), nosniff, frame deny, referrer policy, permissions policy and HSTS.
 - No keys or secrets in `src/`. No network calls from the UI yet. Third-party fonts are self-hosted via fontsource.
 - Animation libraries (GSAP, Lenis, motion) run client side only and make no requests.
+
+## Endpoint: `/api/closet` (GET, POST, PATCH, DELETE)
+
+- Auth: Supabase session token verified server side through Supabase's auth server (`api/_lib/auth.ts`). User id comes only from that answer.
+- Data access: every query filters by the verified user id; table has RLS enabled with no policies and no grants for anon and authenticated roles.
+- Input: `buildGarment` keeps known fields only, derives category from subtype, clamps text, validates with the engine's `validateGarment`. Body capped at 4 KB.
+- Quotas on the server: 200 pieces per user, per-user read and write rate limits (in-memory for now, move to KV or Redis before launch).
+- No uploads, no outbound fetches, no AI calls in this route.
+- Frontend: the Supabase URL and anon key use `VITE_` names because they are public by design (documented exception to rule 1): the table has RLS on with no policies and no grants, so the anon key reads and writes nothing. The service role key is server only.
+
+## Endpoint: `/api/closet-photo` (POST)
+
+- Auth: Supabase session verified server side; the piece must belong to the caller (`id` and `user_id` both matched).
+- Upload rule 3: body read with a hard byte cap (`MAX_UPLOAD_BYTES`, 5 MB), MIME allowlist (JPEG, PNG, WebP), magic-byte check that must match the declared type (`validateImageUpload`).
+- Storage: private bucket `closet-photos` (no policies, so only the service role can touch it), path `user_id/item_id.ext`, old file removed on replace and on delete. The browser only ever gets 1 hour signed links.
+- Privacy: the client re-encodes photos to JPEG before upload, which drops EXIF location and camera data.
+- Quota: 20 uploads per user per hour.
+
+## Endpoint: `/api/closet-link` (POST)
+
+- Rule 6: fetches only through `safeFetchUrl` (https only, public IPs only, re-checked per redirect, 3 redirects max, 1.5 MB cap, 6 s timeout). Non-HTML responses are rejected.
+- Output is text only (name, brand, type, colour). Product images are not fetched, stored or returned. The link is kept as `source_url` (https only, 500 chars max, checked in code and by a database constraint) and shown with `rel="noopener noreferrer nofollow"`.
+- Limits: 40 per hour signed in, 10 per hour per IP signed out, 300 per minute globally. Body capped at 1 KB.
+- Parsing is regex and JSON only, no HTML execution; JSON-LD walk is bounded (20 blocks, 200 nodes).
+
+## Device mode (signed out)
+
+Closet items in localStorage are treated as untrusted on load: each must pass `validateGarment`, photos must be small base64 JPEG data URLs, and product links must be https.

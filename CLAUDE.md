@@ -4,7 +4,7 @@ Mission: collapse hours of Pinterest/Instagram outfit scrolling into seconds. Ju
 
 ## Security rules (non-negotiable)
 
-1. No secrets in frontend code. Never use `VITE_` for keys. All third-party and LLM calls happen in `api/` only.
+1. No secrets in frontend code. Never use `VITE_` for secret keys (the public Supabase URL and anon key are the only allowed `VITE_` values, because the data tables have no public access). All third-party and LLM calls happen in `api/` only.
 2. No data access without rules. Every closet, lookbook, and upload read or write is scoped to the authenticated user. No public storage buckets.
 3. No unlimited uploads. Enforce size cap, MIME allowlist, and magic-byte check server-side via `api/_lib/security.ts`.
 4. No unchecked paid features. Gating, quotas, and plan checks are enforced on the server, never trusted from the client.
