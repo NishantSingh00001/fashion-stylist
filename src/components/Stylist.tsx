@@ -13,7 +13,9 @@ const INITIAL: IntakeState = {
   pieceSubtype: null, pieceColor: COLORS[3].hex,
 }
 
-export function Stylist() {
+export function Stylist({ closet }: { closet: Garment[] }) {
+  const [useMine, setUseMine] = useState(true)
+  const activeCloset = useMine ? closet : []
   const [state, setState] = useState<IntakeState>(INITIAL)
   const [surprise, setSurprise] = useState<{ seed: string; key: string } | null>(null)
   const top = useRef<HTMLDivElement>(null)
@@ -36,15 +38,15 @@ export function Stylist() {
     }
   }, [state.pieceSubtype, state.pieceColor])
 
-  const key = JSON.stringify([profile, context, anchor?.subtype, anchor?.color])
+  const key = JSON.stringify([profile, context, anchor?.subtype, anchor?.color, activeCloset.map((g) => `${g.id}${g.availability ?? ''}`)])
   const results: ScoredOutfit[] = useMemo(() => {
-    const input = { profile, context, closet: [] as Garment[], ...(anchor ? { anchor } : {}) }
+    const input = { profile, context, closet: activeCloset, ...(anchor ? { anchor } : {}) }
     if (surprise && surprise.key === key) {
       const one = surpriseMe(input, surprise.seed)
       return one ? [one] : []
     }
     return recommendOutfits({ ...input, count: 4 })
-  }, [profile, context, anchor, surprise, key])
+  }, [profile, context, anchor, surprise, key, activeCloset])
   const showingSurprise = surprise?.key === key
 
   return (
@@ -56,6 +58,12 @@ export function Stylist() {
             <Intake value={state} onChange={(patch) => setState((s) => ({ ...s, ...patch }))} onSurprise={() => setSurprise({ seed: crypto.randomUUID(), key })} />
           </div>
           <div aria-live="polite">
+            {closet.length > 0 && (
+              <label className="mb-4 flex items-center gap-2 text-sm">
+                <input type="checkbox" checked={useMine} onChange={(e) => setUseMine(e.target.checked)} className="size-4 accent-ink" />
+                Build outfits from my closet ({closet.length} {closet.length === 1 ? 'piece' : 'pieces'})
+              </label>
+            )}
             <h3 className="mb-2 font-mono text-xs uppercase tracking-wide text-ink-soft">
               {showingSurprise ? 'Your surprise outfit' : anchor ? `Built around your ${anchor.name.toLowerCase()}` : 'Outfits for you'}
             </h3>
@@ -64,7 +72,7 @@ export function Stylist() {
             ) : (
               <AnimatedGroup key={key + (showingSurprise ? surprise!.seed : '')} preset="fade">
                 {results.map((r, i) => (
-                  <OutfitView key={`${r.outfit.top.id}${r.outfit.bottom.id}${r.outfit.shoes.id}${r.outfit.outerwear?.id ?? ''}`} s={r} ctx={context} lead={i === 0} />
+                  <OutfitView closet={activeCloset} key={`${r.outfit.top.id}${r.outfit.bottom.id}${r.outfit.shoes.id}${r.outfit.outerwear?.id ?? ''}`} s={r} ctx={context} lead={i === 0} />
                 ))}
               </AnimatedGroup>
             )}

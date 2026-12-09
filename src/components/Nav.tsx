@@ -9,6 +9,7 @@ export function Nav() {
       <a href="#top" className="text-xl font-medium tracking-tight">Atelier</a>
       <nav aria-label="Main" className="flex items-center gap-8">
         <button type="button" className={link} onClick={() => scrollToId('how')}><RollText text="How it works" /></button>
+        <button type="button" className={link} onClick={() => scrollToId('closet')}><RollText text="Closet" /></button>
         <button type="button" className={link} onClick={() => scrollToId('engine')}><RollText text="Engine" /></button>
         <button type="button" onClick={() => scrollToId('stylist')} className="group inline-flex h-10 items-center rounded-lg bg-ink px-4 text-sm text-mist">
           <RollText text="Start styling" />
