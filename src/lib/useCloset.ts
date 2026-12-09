@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { User } from '@firebase/auth'
+import type { User } from '@/lib/auth'
 import { SUBTYPES, validateGarment } from '@/engine'
 import type { Garment, Subtype } from '@/engine'
-import { idToken, signInWithGoogle, signOutUser, watchUser } from './firebase'
+import { idToken, signInWithGoogle, signOutUser, watchUser } from './auth'
 
 const LOCAL_KEY = 'atelier.closet.v1'
 const LOCAL_MAX = 60

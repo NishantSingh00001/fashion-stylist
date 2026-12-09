@@ -39,9 +39,9 @@ Status key: DONE, PARTIAL (guard exists, not yet wired to a route), TODO.
 
 ## Endpoint: `/api/closet` (GET, POST, PATCH, DELETE)
 
-- Auth: Firebase ID token verified server side (`api/_lib/auth.ts`, RS256, issuer and audience pinned to the project). User id comes only from the token.
+- Auth: Supabase session token verified server side through Supabase's auth server (`api/_lib/auth.ts`). User id comes only from that answer.
 - Data access: every query filters by the verified user id; table has RLS enabled with no policies and no grants for anon and authenticated roles.
 - Input: `buildGarment` keeps known fields only, derives category from subtype, clamps text, validates with the engine's `validateGarment`. Body capped at 4 KB.
 - Quotas on the server: 200 pieces per user, per-user read and write rate limits (in-memory for now, move to KV or Redis before launch).
 - No uploads, no outbound fetches, no AI calls in this route.
-- Frontend: Firebase web config uses `VITE_` names because those are public identifiers by design (documented exception to rule 1). The service role key is server only.
+- Frontend: the Supabase URL and anon key use `VITE_` names because they are public by design (documented exception to rule 1): the table has RLS on with no policies and no grants, so the anon key reads and writes nothing. The service role key is server only.

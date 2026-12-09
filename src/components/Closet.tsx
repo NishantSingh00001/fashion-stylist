@@ -4,7 +4,7 @@ import { SUBTYPES } from '@/engine'
 import type { Garment, Subtype } from '@/engine'
 import { COLORS, PIECE_GROUPS, subtypeLabel } from '@/lib/options'
 import { Reveal, RollText } from '@/lib/motion'
-import { authConfigured } from '@/lib/firebase'
+import { authConfigured } from '@/lib/auth'
 import type { Availability, useCloset } from '@/lib/useCloset'
 import { FlatLay } from './FlatLay'
 

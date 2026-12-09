@@ -1,5 +1,5 @@
 -- Run once in the Supabase SQL editor.
--- Access model: only the server (service role key, after verifying the Firebase token) touches this table.
+-- Access model: only the server (service role key, after verifying the Supabase session token) touches this table.
 -- Row level security is on with no policies, and anon and authenticated roles have no grants,
 -- so the public key can never read or write closet data.
 

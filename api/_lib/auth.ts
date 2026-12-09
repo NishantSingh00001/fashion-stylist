@@ -1,30 +1,15 @@
-import { createRemoteJWKSet, jwtVerify } from "jose";
+import { db } from "./db.ts";
 import { HttpError } from "./http.ts";
 
 /**
- * Verifies a Firebase ID token on the server. The client is never trusted to say who it is:
- * the user id comes only from a token signed by Google for this Firebase project.
+ * Verifies the caller's Supabase session token on the server. The client is never trusted to
+ * say who it is: the user id comes only from the auth server's answer about this token.
  */
-const JWKS = createRemoteJWKSet(
-  new URL("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"),
-);
-
 export async function requireUser(req: Request): Promise<{ uid: string }> {
-  const projectId = process.env.FIREBASE_PROJECT_ID;
-  if (!projectId) throw new HttpError(503, "auth is not configured");
   const match = /^Bearer ([\w-]+\.[\w-]+\.[\w-]+)$/.exec(req.headers.get("authorization") ?? "");
   if (!match || match[1].length > 4096) throw new HttpError(401, "sign in required");
-  try {
-    const { payload } = await jwtVerify(match[1], JWKS, {
-      issuer: `https://securetoken.google.com/${projectId}`,
-      audience: projectId,
-      algorithms: ["RS256"],
-    });
-    if (typeof payload.sub !== "string" || payload.sub.length === 0 || payload.sub.length > 128) {
-      throw new Error("bad subject");
-    }
-    return { uid: payload.sub };
-  } catch {
-    throw new HttpError(401, "invalid or expired session");
-  }
+  const { data, error } = await db().auth.getUser(match[1]);
+  const uid = data.user?.id;
+  if (error || !uid || uid.length > 128) throw new HttpError(401, "invalid or expired session");
+  return { uid };
 }
