@@ -20,3 +20,30 @@ Mission: collapse hours of Pinterest/Instagram outfit scrolling into seconds. Ju
 - UI build order: Realtime Colors (palette, fonts), then Haikei (SVG backgrounds), then Motion Primitives (animation).
 - Do not use em dashes in any copy or docs.
 - Changes ship as pull requests for review, not direct commits to the default branch.
+
+## Design rules: no AI slop (non-negotiable)
+
+Check every screen and every line of copy against this list before committing. `npm run check` runs `scripts/check-design.mjs` for the parts a machine can catch.
+
+1. No arrows on buttons or links.
+2. No dots or bullets between words (no "A · B · C" strips).
+3. No eyebrow labels above headings. At most one on the whole site, and only when it carries information.
+4. No cream or beige page backgrounds. Backgrounds are cool grey or white.
+5. No single italic word inside a headline.
+6. No sparkle icons.
+7. Not everything in a card. Use plain layout, spacing and rules first.
+8. Never the word "quiet".
+9. No numbered sections or numbered step labels.
+10. No pulsing green status dots.
+11. No blurry glows or blobs behind the hero.
+12. No Instrument Serif.
+13. No colored left borders on blocks.
+14. No row of three icon cards.
+15. No pill badge above the headline.
+16. Never the word "real" as a selling point.
+17. No made-up stats, testimonials, user counts or logos.
+18. No two-word sentence headlines ("Stop scrolling. Start wearing.").
+19. No sections that fade or slide in on scroll.
+20. No dithering or noise textures.
+
+Also avoid: gradient text, glassmorphism everywhere, rounded-2xl on everything, centered hero with two buttons, emoji as icons.

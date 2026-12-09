@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "typecheck:api": "tsc -p tsconfig.api.json",
-    "check": "npm run typecheck:api && npm run lint && npm test && npm run build",
+    "check:design": "node scripts/check-design.mjs",
+    "check": "npm run check:design && npm run typecheck:api && npm run lint && npm test && npm run build",
     "test": "vitest run"
   },
   "dependencies": {

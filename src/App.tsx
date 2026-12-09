@@ -8,14 +8,19 @@ export default function App() {
         aria-hidden
         className="fixed inset-0 -z-10 bg-[url('/bg-waves.svg')] bg-cover bg-bottom bg-no-repeat"
       />
-      <TextEffect
-        as="h1"
-        per="word"
-        preset="fade-in-blur"
-        className="max-w-3xl text-center font-display text-5xl text-ink sm:text-7xl"
-      >
-        Stop scrolling. Start wearing.
-      </TextEffect>
+      <div className="max-w-3xl">
+        <TextEffect
+          as="h1"
+          per="word"
+          preset="slide"
+          className="font-display text-5xl leading-[1.05] text-ink sm:text-7xl"
+        >
+          Know what to wear, and why it works.
+        </TextEffect>
+        <p className="mt-6 max-w-xl text-lg text-ink-soft">
+          Tell it the occasion and your build. It returns outfits scored by stylist rules, with the reasons shown.
+        </p>
+      </div>
     </main>
   )
 }

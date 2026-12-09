@@ -3,35 +3,35 @@
 @import '@fontsource-variable/hanken-grotesk';
 
 /* Palette and fonts chosen in Realtime Colors:
-   text 1c1814, background f6f1ea, primary 5e1f2b, secondary d8c7b0, accent b8793a
-   Headings: Bodoni Moda. Body: Hanken Grotesk. */
+   text 14161a, background eceef1, primary 5e1f2b, secondary c5cad1, accent b8793a
+   Headings: Bodoni Moda. Body: Hanken Grotesk.
+   Backgrounds stay cool grey. Warm cream backgrounds are banned (see CLAUDE.md design rules). */
 @theme {
   --font-display: 'Bodoni Moda Variable', 'Didot', 'Times New Roman', serif;
   --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
 
-  --color-ink: #1c1814;
-  --color-ink-soft: #5a5148;
-  --color-bone: #f6f1ea;
-  --color-paper: #fbf8f3;
+  --color-ink: #14161a;
+  --color-ink-soft: #565b63;
+  --color-mist: #eceef1;
+  --color-surface: #f6f7f9;
   --color-oxblood: #5e1f2b;
   --color-oxblood-deep: #461620;
-  --color-sand: #d8c7b0;
-  --color-sand-soft: #ece2d3;
+  --color-steel: #c5cad1;
+  --color-steel-soft: #e2e5e9;
   --color-brass: #b8793a;
-  --color-line: #d9cdbd;
+  --color-line: #cfd3d9;
 }
 
 @layer base {
-  html { background: var(--color-bone); color: var(--color-ink); }
+  html { background: var(--color-mist); color: var(--color-ink); }
   body {
     margin: 0;
     font-family: var(--font-sans);
-    font-feature-settings: 'ss01', 'kern';
     -webkit-font-smoothing: antialiased;
     min-height: 100dvh;
   }
   h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
-  ::selection { background: var(--color-oxblood); color: var(--color-bone); }
+  ::selection { background: var(--color-oxblood); color: var(--color-mist); }
   :focus-visible { outline: 2px solid var(--color-oxblood); outline-offset: 3px; }
 }
 
