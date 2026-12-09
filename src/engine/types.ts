@@ -30,6 +30,8 @@ export interface Garment {
   /** Defaults to "available" when omitted. */
   availability?: Availability;
   imageUrl?: string;
+  /** Product page the piece was imported from, https only. */
+  sourceUrl?: string;
 }
 
 export type Build = "slim" | "athletic" | "average" | "broad" | "curvy" | "plus";

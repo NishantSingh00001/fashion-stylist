@@ -14,5 +14,8 @@ The closet works without any of this: signed-out users keep pieces on their own 
 ## How access is enforced
 Browser sends its Supabase session token to `/api/closet`. The server asks Supabase's auth server who the token belongs to, then filters every query by that user id. The table has row level security on with no policies and no grants for the public roles, so the anon key can read nothing.
 
+## Photos and links
+Re-run `supabase/schema.sql` after pulling this change: it adds the photo and link columns and creates the private `closet-photos` bucket. Nothing else to configure.
+
 ## Not built yet
-Photo upload (needs the upload route with size cap, MIME allowlist and magic-byte check), moving a device closet into an account on first sign-in, and a shared rate limiter (Redis or KV).
+Moving a device closet into an account on first sign-in, and a shared rate limiter (Redis or KV).
