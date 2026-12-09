@@ -1,5 +1,6 @@
 import type { Context, ScoredOutfit } from '@/engine'
-import { explain } from '@/engine'
+import { explain, matchOutfitToCloset } from '@/engine'
+import type { Garment } from '@/engine'
 import { FORMALITY_WORDS } from '@/lib/options'
 import { FlatLay } from './FlatLay'
 
@@ -14,11 +15,17 @@ function Meter({ label, left, right, pos }: { label: string; left: string; right
   )
 }
 
-export function OutfitView({ s, ctx, lead }: { s: ScoredOutfit; ctx: Context; lead?: boolean }) {
+export function OutfitView({ s, ctx, lead, closet = [] }: { s: ScoredOutfit; ctx: Context; lead?: boolean; closet?: Garment[] }) {
   const { top, bottom, shoes, outerwear } = s.outfit
   const pieces = [outerwear, top, bottom, shoes].filter((g) => g !== undefined)
   const fIdx = Math.min(4, Math.max(0, Math.round(s.formality) - 1))
   const lines = explain(s, 3)
+  const owned = pieces.filter((g) => g.owned)
+  const suggested = pieces.filter((g) => !g.owned)
+  const swaps = closet.length
+    ? matchOutfitToCloset(suggested.map((g) => ({ category: g.category, subtype: g.subtype, color: g.color })), closet.filter((c) => !owned.some((o) => o.id === c.id)), { minSimilarity: 0.7 })
+        .matches.map((m, i) => (m ? { from: suggested[i], to: m.garment } : null)).filter((x) => x !== null)
+    : []
   return (
     <article className="border-t border-ink/15 py-10" data-occasion={ctx.occasion}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
@@ -43,6 +50,8 @@ export function OutfitView({ s, ctx, lead }: { s: ScoredOutfit; ctx: Context; le
         </div>
         <div className="space-y-2 text-sm leading-6">
           {lines.map((l) => (<p key={l}>{l}</p>))}
+          {owned.length > 0 && <p className="text-ink-soft">From your closet: {owned.map((g) => g.name).join(', ')}.</p>}
+          {swaps.map((w) => (<p key={w.from.id} className="text-ink-soft">You own a close match for the {w.from.name.toLowerCase()}: your {w.to.name.toLowerCase()}.</p>))}
         </div>
       </div>
     </article>
